@@ -13,11 +13,13 @@ layout: default
 {% assign slug = page.url
 | remove_first: "/blog/"
 | remove: "/" %}
-<img src="{{ '/assets/img/posts/' | append: slug | append: '.png' | relative_url }}"
+{% assign fallback_image = '/assets/img/posts/' | append: slug | append: '.png' %}
+{% assign post_image = page.image.path | default: page.image | default: fallback_image %}
+<img src="{{ post_image | relative_url }}"
      align="right"
      height="230"
      width=""
-     alt="{{ talk.title }}"
+     alt="{{ page.title | escape }}"
      title="">
 
 <h3>
