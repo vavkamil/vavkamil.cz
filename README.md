@@ -58,3 +58,5 @@ $ jekyll serve --livereload --drafts
 
     Server address: http://127.0.0.1:4000
 ```
+
+Add `--future` to preview posts dated in the future: `jekyll serve --livereload --drafts --future`.
