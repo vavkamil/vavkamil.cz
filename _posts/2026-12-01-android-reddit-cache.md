@@ -241,6 +241,18 @@ So the complete chain works without declaring a single Android permission:
   </figure>
 </div>
 
+---
+
+<blockquote>
+hackerone-agent closed the report and changed the status to Duplicate of (Informative)
+<br><br>
+Thank you for your submission and the thorough research behind it.
+<br><br>
+After review, this report describes the same underlying vulnerability already captured in a prior report (#REDACTED). Both reports target the same exported Android component, exploit the same unvalidated file access path, and reach the same sensitive data — the lock-file enumeration technique you've described is a clever addition, but it builds on the same root cause and affected code as the original report.
+<br><br>
+Because this issue has already been reported to this program, it is being closed as a duplicate of #REDACTED.
+</blockquote>
+
 ### How this could be prevented
 
 Reddit could break this chain in several places:
