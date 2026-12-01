@@ -3,6 +3,17 @@ layout: page
 title: "Bug bounty"
 permalink: /bug-bounty/
 image: "/assets/img/og-image.png"
+featured_writeups:
+  - collection: posts
+    slug: android-reddit-cache
+  - collection: posts
+    slug: security-txt-on-czech-web
+  - collection: talks
+    slug: hacking-pharmacy
+  - collection: talks
+    slug: ssrf-adventures
+  - collection: talks
+    slug: hacking-cruise-ship
 ---
 
 20+ years of hands-on ethical hacking experience. Mostly responsible disclosure.
@@ -11,8 +22,9 @@ Over the years, I've worked with fast-growing startups and established companies
 
 ## CVEs
 
-* [CVE-2021-44223](https://nvd.nist.gov/vuln/detail/CVE-2021-44223) / 9.8 Critical / Vendor: WordPress / Product: WordPress
-* [CVE-2020-26297](https://nvd.nist.gov/vuln/detail/CVE-2020-26297) / 6.1 Medium ../ Vendor: Rust-lang / Product: mdBook
+* [CVE-2026-135804](https://nvd.nist.gov/vuln/detail/CVE-2026-135804) / 7.5 High .. ./ Vendor: Symfony ../ Product: Symfony
+* [CVE-2021-44223](https://nvd.nist.gov/vuln/detail/CVE-2021-44223) ./ 9.8 Critical / Vendor: WordPress / Product: WordPress
+* [CVE-2020-26297](https://nvd.nist.gov/vuln/detail/CVE-2020-26297) ./ 6.1 Medium ../ Vendor: Rust-lang / Product: mdBook
 
 <hr>
 <br>
@@ -81,6 +93,11 @@ Some of the companies I've helped include:
     	align-items: stretch;
     	margin-top: -0.75em;
     	margin-left: -0.75em;
+    }
+
+    .logo-row-break {
+        flex-basis: 100%;
+        height: 0;
     }
 
     td {
@@ -270,12 +287,72 @@ Some of the companies I've helped include:
     <div class="logo-card" title="smartsheet.com">
         <img src="/assets/img/logos/smartsheet_com.png" width="" height="" alt="" />
     </div>
+    <div class="logo-row-break" aria-hidden="true"></div>
+    <div class="logo-card" title="reddit.com">
+        <img src="/assets/img/logos/reddit_com.svg" alt="Reddit" />
+    </div>
+    <div class="logo-card" title="symfony.com">
+        <img src="/assets/img/logos/symfony_com.png" alt="Symfony" />
+    </div>
 </div>
 
 <hr>
 <br>
 
 ## Write-ups, talks & disclosed reports
+
+<style>
+  .featured-writeup {
+    display: flow-root;
+    margin-bottom: 24px;
+  }
+  .featured-writeup img {
+    float: right;
+    width: 345px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 20px 32px;
+    border: 1px solid rgba(124, 255, 0, 0.2);
+  }
+  @media (max-width: 640px) {
+    .featured-writeup img {
+      float: none;
+      display: block;
+      max-width: 100%;
+      margin: 0 auto 20px;
+    }
+  }
+</style>
+
+{% for highlight in page.featured_writeups %}
+  {% assign entries = site[highlight.collection] %}
+  {% assign entry = entries | where: 'slug', highlight.slug | first %}
+  {% if entry %}
+    {% assign entry_date = entry.latest_event_date | default: entry.date %}
+    {% assign entry_image = entry.image.path | default: entry.image %}
+<article class="featured-writeup">
+  <h3><a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+  <a href="{{ entry.url | relative_url }}">
+    <img src="{{ entry_image | relative_url }}" alt="{{ entry.title | escape }}" loading="lazy">
+  </a>
+  {% if highlight.collection == 'talks' %}
+  <h4>{{ entry.events.first.event | escape }}</h4>
+  {% endif %}
+  <small>
+    <time datetime="{{ entry_date | date: '%Y-%m-%d' }}">{{ entry_date | date: '%B %-d, %Y' }}</time>
+    {% if highlight.collection == 'talks' %}
+    <span>({{ entry.events.first.location | escape }})</span>
+    {% else %}
+      {% assign minutes = entry.content | strip_html | number_of_words | divided_by: 180 | at_least: 1 %}
+    <span> | {{ minutes }} minutes to read</span>
+    {% endif %}
+  </small>
+  <p><em>{{ entry.excerpt | strip_html | strip | truncatewords: 100 | escape }}</em></p>
+</article>
+<hr>
+<br>
+  {% endif %}
+{% endfor %}
 
 <article>
   <h3>
@@ -467,6 +544,20 @@ Some of the companies I've helped include:
         </tr>
     </thead>
     <tbody>
+        {% assign reddit_post = site.posts | where: 'slug', 'android-reddit-cache' | first %}
+        {% if reddit_post %}
+        <tr>
+            <td>Reddit</td>
+            <td>Exported ShareActivity exposes private Apollo cache databases</td>
+            <td><a href="{{ reddit_post.url | relative_url }}">[write-up]</a></td>
+        </tr>
+        {% endif %}
+        <tr>
+            <td>Symfony</td>
+            <td>JSONPath denial of service / CVE-2026-135804</td>
+            <td><a target="_blank" rel="noopener noreferrer"
+                href="https://github.com/symfony/symfony/security/advisories/GHSA-cpww-5vpx-72x7">[advisory]</a></td>
+        </tr>
         <tr>
             <td>WordPress.org</td>
             <td>WordPress Plugin Confusion / CVE-2021-44223</td>

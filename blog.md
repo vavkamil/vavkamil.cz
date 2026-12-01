@@ -141,7 +141,9 @@ Mostly posts about web application security, ethical hacking, and security resea
     </a>
   </h2>
   <a href="{{ post.url }}">
-      <img src="{{ '/assets/img/posts/' | append: slug | append: '.png' | relative_url }}"
+      {% assign fallback_image = '/assets/img/posts/' | append: slug | append: '.png' %}
+      {% assign post_image = post.image.path | default: post.image | default: fallback_image %}
+      <img src="{{ post_image | relative_url }}"
            loading="lazy"
            align="right"
            height="230"
